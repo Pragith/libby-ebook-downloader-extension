@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Libby Page Exporter</title>
+  <style>
+    :root { color-scheme: light; font-family: Georgia, "Times New Roman", serif; }
+    * { box-sizing: border-box; }
+    body { width: 340px; margin: 0; padding: 22px; color: #27232d; background: #f6f1e8; }
+    header { border-bottom: 1px solid #d8cdbd; padding-bottom: 15px; margin-bottom: 16px; }
+    .eyebrow { color: #80654f; font: 700 10px/1.2 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { font-size: 23px; line-height: 1.05; margin: 7px 0 0; font-weight: 600; }
+    p { color: #665d68; line-height: 1.45; margin: 0 0 17px; font: 13px/1.45 system-ui, sans-serif; }
+    label, .section-label { display: block; color: #4e4653; font: 700 11px/1.2 system-ui, sans-serif; letter-spacing: .05em; text-transform: uppercase; }
+    input[type="text"] { width: 100%; padding: 10px 11px; margin: 7px 0 15px; border: 1px solid #cfc2b3; border-radius: 4px; background: #fffdf9; color: #27232d; font: 14px system-ui, sans-serif; }
+    input[type="text"]:focus { outline: 2px solid #b795c6; border-color: #8a5a9d; }
+    .formats { display: flex; gap: 9px; margin: 8px 0 18px; }
+    .format { flex: 1; padding: 10px; border: 1px solid #cfc2b3; border-radius: 4px; background: #fffdf9; font: 13px system-ui, sans-serif; cursor: pointer; }
+    .format input { accent-color: #71447e; margin-right: 6px; }
+    button { width: 100%; padding: 11px 13px; border: 0; border-radius: 4px; color: #fffdf9; background: #71447e; font: 700 13px system-ui, sans-serif; cursor: pointer; }
+    button:hover { background: #5c3568; }
+    button.stop { background: transparent; color: #71447e; border: 1px solid #b795c6; margin-top: 8px; }
+    button.stop:hover { background: #eee4f0; }
+    #status { min-height: 19px; margin-top: 14px; color: #665d68; font: 12px/1.4 system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <header><div class="eyebrow">Reader tools</div><h1>Libby Page Exporter</h1></header>
+  <p>Build a readable EPUB or PDF from the page images used by the current reader.</p>
+  <label for="title">Folder name</label>
+  <input id="title" type="text" value="book" spellcheck="false">
+  <span class="section-label">Formats</span>
+  <div class="formats"><label class="format"><input id="epub" type="checkbox" checked> EPUB</label><label class="format"><input id="pdf" type="checkbox" checked> PDF</label></div>
+  <button id="start">Export selected formats</button>
+  <button id="stop" class="stop">Stop</button>
+  <div id="status">Ready</div>
+  <script src="popup.js"></script>
+</body>
+</html>

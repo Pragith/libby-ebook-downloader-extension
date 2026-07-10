@@ -1,0 +1,36 @@
+name: Release browser packages
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build Chrome and Firefox packages
+        run: npm run build
+
+      - name: Create browser archives
+        run: |
+          mkdir release
+          cd dist-chrome && zip -r ../release/libby-page-exporter-${GITHUB_REF_NAME}-chrome.zip . && cd ..
+          cd dist-firefox && zip -r ../release/libby-page-exporter-${GITHUB_REF_NAME}-firefox.zip . && cd ..
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: release/*.zip

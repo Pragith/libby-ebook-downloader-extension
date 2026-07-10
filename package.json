@@ -1,0 +1,21 @@
+{
+  "name": "libby-page-exporter",
+  "version": "1.0.0",
+  "description": "Export image-based Libby reader pages as EPUB or PDF.",
+  "author": "Pragith Prakash",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/Pragith/libby-ebook-downloader-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Pragith/libby-ebook-downloader-extension/issues"
+  },
+  "homepage": "https://github.com/Pragith/libby-ebook-downloader-extension#readme",
+  "private": false,
+  "scripts": {
+    "check": "node --check background.js && node --check content.js && node --check export.js && node --check popup.js && node --check build.mjs",
+    "build": "node build.mjs",
+    "package": "npm run build && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package.ps1"
+  }
+}
